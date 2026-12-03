@@ -232,7 +232,7 @@ body:before {
 
 .metric-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
 }
 
@@ -274,6 +274,12 @@ body:before {
 
 .humidity-card .metric-icon {
     color: var(--cyan);
+}
+
+.feels-like-card .metric-icon,
+.wind-card .metric-icon,
+.local-card .metric-icon {
+    color: var(--orange);
 }
 
 .condition-card .metric-icon {
@@ -329,6 +335,33 @@ body:before {
 
 .condition-card p {
     max-width: 180px;
+}
+
+.local-readings {
+    display: flex;
+    gap: 24px;
+    margin-top: 37px;
+}
+
+.local-readings div,
+.local-readings small,
+.local-readings strong {
+    display: block;
+}
+
+.local-readings small {
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: .06em;
+    margin-bottom: 8px;
+}
+
+.local-readings strong {
+    font: 500 24px 'DM Mono', monospace;
+}
+
+.local-card p {
+    max-width: 190px;
 }
 
 .content-grid {
@@ -487,6 +520,184 @@ body:before {
     border-color: #765634;
 }
 
+.alarm-control {
+    display: block;
+    padding: 18px 0;
+    border-bottom: 1px solid #263037;
+}
+
+.alarm-copy strong,
+.alarm-copy small {
+    display: block;
+}
+
+.alarm-copy strong {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.alarm-copy small {
+    color: var(--muted);
+    font: 10px 'DM Mono', monospace;
+    margin-top: 5px;
+}
+
+.alarm-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.alarm-form > label {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.alarm-date-fields {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+}
+
+.alarm-form input,
+.alarm-form select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #48565d;
+    background: #10161a;
+    color: var(--ink);
+    padding: 10px 8px;
+    font: 11px 'DM Mono', monospace;
+}
+
+.alarm-time-fields {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.alarm-schedule-button {
+    grid-column: 1 / -1;
+    min-height: 38px;
+}
+
+.alarm-time-fields label {
+    display: block;
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: .08em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.alarm-form input:focus-visible,
+.alarm-form select:focus-visible,
+.alarm-schedule-button:focus-visible,
+.alarm-calendar-button:focus-visible,
+.alarm-remove-button:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
+}
+
+.alarm-schedule-button,
+.alarm-remove-button {
+    border: 1px solid #5d702e;
+    background: #26321c;
+    color: var(--lime);
+    padding: 0 11px;
+    font: 9px 'DM Mono', monospace;
+    cursor: pointer;
+}
+
+.alarm-calendar-button {
+    min-width: 90px;
+    border: 1px solid #48565d;
+    background: transparent;
+    color: var(--ink);
+    padding: 0 10px;
+    font: 9px 'DM Mono', monospace;
+    cursor: pointer;
+}
+
+.alarm-schedule-button:disabled,
+.alarm-calendar-button:disabled,
+.alarm-remove-button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.alarm-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    margin-top: 8px;
+}
+
+.alarm-count {
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+}
+
+.alarm-state {
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: .08em;
+}
+
+.alarm-state.active {
+    color: var(--lime);
+}
+
+.alarm-list {
+    display: grid;
+    gap: 7px;
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+}
+
+.alarm-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid #293239;
+    padding: 8px 9px;
+}
+
+.alarm-item.expired {
+    opacity: .45;
+}
+
+.alarm-item.expired .alarm-item-time {
+    text-decoration: line-through;
+}
+
+.alarm-list-empty {
+    color: var(--muted);
+    font-size: 11px;
+    padding: 3px 0;
+}
+
+.alarm-item-time {
+    font: 10px 'DM Mono', monospace;
+}
+
+.alarm-remove-button {
+    min-height: 30px;
+    border-color: #765634;
+    background: transparent;
+    color: var(--orange);
+}
+
 .divider {
     height: 18px;
 }
@@ -578,6 +789,11 @@ body:before {
     transform: translate(-50%, 0);
 }
 
+.toast.error {
+    background: #ff9d57;
+    color: #211308;
+}
+
 @media (max-width:800px) {
     .app-shell {
         padding: 0 20px 30px;
@@ -606,11 +822,12 @@ body:before {
     }
 
     .metric-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .metric-card {
         min-height: 190px;
+        padding: 20px;
     }
 
     .metric-value {
@@ -638,6 +855,16 @@ body:before {
     .device-reading {
         margin-top: 24px;
         font-size: 61px;
+    }
+}
+
+@media (max-width:520px) {
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-card {
+        min-height: 180px;
     }
 }
 

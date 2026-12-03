@@ -41,29 +41,44 @@
                     <div class="device-meta"><span id="hero-date">--/--/----</span><span>HORÁRIO DE BRASÍLIA</span></div>
                 </div>
             </section>
-            <section class="metric-grid" aria-label="Leituras atuais">
+            <section class="metric-grid" aria-label="Condições meteorológicas e sensores locais">
                 <article class="metric-card temperature-card">
                     <div class="metric-heading"><span class="metric-icon">°</span><span>TEMPERATURA</span><span
-                            class="trend up">● AO VIVO</span></div>
+                            class="trend">OPEN-METEO</span></div>
                     <div class="metric-value"><span id="temperature">--</span><small>°C</small></div>
-                    <p>Leitura capturada pelo sensor DHT22</p>
+                    <p>Condição meteorológica externa</p>
                 </article>
                 <article class="metric-card humidity-card">
                     <div class="metric-heading"><span class="metric-icon">≈</span><span>UMIDADE</span><span
-                            class="trend">DHT22</span></div>
+                            class="trend">OPEN-METEO</span></div>
                     <div class="metric-value"><span id="humidity">--</span><small>%</small></div>
                     <div class="humidity-bar"><span id="humidity-meter"></span></div>
-                    <p>Umidade relativa do ambiente</p>
+                    <p>Umidade relativa externa</p>
                 </article> 
-                <!--
-                serve para marcar um conteúdo independente, autossuficiente e reutilizável dentro de uma
-                página
-                -->
+                <article class="metric-card feels-like-card">
+                    <div class="metric-heading"><span class="metric-icon">↗</span><span>SENSAÇÃO TÉRMICA</span></div>
+                    <div class="metric-value"><span id="feels-like">--</span><small>°C</small></div>
+                    <p>Sensação térmica externa</p>
+                </article>
+                <article class="metric-card wind-card">
+                    <div class="metric-heading"><span class="metric-icon">≋</span><span>VENTO</span></div>
+                    <div class="metric-value"><span id="wind-speed">--</span><small>km/h</small></div>
+                    <p>Velocidade do vento</p>
+                </article>
                 <article class="metric-card condition-card">
                     <div class="metric-heading"><span class="metric-icon">✦</span><span>CONDIÇÃO</span><span
-                            class="trend">STATUS</span></div>
+                            class="trend">OPEN-METEO</span></div>
                     <div class="condition-value" id="condition">--</div>
-                    <p id="condition-description">Aguardando dados do dispositivo</p>
+                    <p id="condition-description">Aguardando dados meteorológicos</p>
+                </article>
+                <article class="metric-card local-card">
+                    <div class="metric-heading"><span class="metric-icon">⌖</span><span>SENSOR LOCAL</span><span
+                            class="trend">DHT11</span></div>
+                    <div class="local-readings">
+                        <div><small>TEMPERATURA</small><strong><span id="local-temperature">--</span> °C</strong></div>
+                        <div><small>UMIDADE</small><strong><span id="local-humidity">--</span>%</strong></div>
+                    </div>
+                    <p>Medições do sensor conectado à placa</p>
                 </article>
             </section>
             <section class="content-grid">
@@ -104,6 +119,40 @@
                         <div><strong>Broker MQTT</strong><small>senai510/lttl/relogio</small></div><span
                             class="connection-pill pending" id="mqtt-pill">AGUARDANDO</span>
                     </div>
+                    <section class="alarm-control" aria-labelledby="alarm-heading">
+                        <div class="alarm-copy">
+                            <strong id="alarm-heading">Alarme da placa</strong>
+                            <small id="alarm-help">Escolha a data e o horário de Brasília</small>
+                        </div>
+                        <form class="alarm-form" id="alarm-form">
+                            <label for="alarm-date">Data</label>
+                            <div class="alarm-date-fields">
+                                <input id="alarm-date" type="date" required disabled>
+                                <button class="alarm-calendar-button" id="alarm-calendar"
+                                        type="button" aria-label="Abrir calendário" disabled>
+                                    Calendário
+                                </button>
+                            </div>
+                            <div class="alarm-time-fields">
+                                <div>
+                                    <label for="alarm-hour">Hora</label>
+                                    <select id="alarm-hour" required disabled></select>
+                                </div>
+                                <div>
+                                    <label for="alarm-minute">Minuto</label>
+                                    <select id="alarm-minute" required disabled></select>
+                                </div>
+                            </div>
+                            <button class="alarm-schedule-button" id="alarm-submit" type="submit" disabled>
+                                Agendar alarme
+                            </button>
+                        </form>
+                        <div class="alarm-actions">
+                            <span class="alarm-state" id="alarm-status" aria-live="polite">SEM ALARME</span>
+                            <span class="alarm-count" id="alarm-count">0/10</span>
+                        </div>
+                        <ul class="alarm-list" id="alarm-list" aria-label="Alarmes agendados"></ul>
+                    </section>
                     <div class="divider"></div>
                     <div class="detail-row"><span>Última leitura</span><strong id="detail-time">--:--</strong></div>
                     <div class="detail-row"><span>Registros recebidos</span><strong id="detail-count">0</strong></div>
